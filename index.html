@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedbacks - Te Levo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+
+        body {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .div-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        img {
+            margin-bottom: 1rem;
+            margin-top: 3rem;
+            border-radius: 100%;
+        }
+
+        .form-container {
+
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 600px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h4 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+            color: #333;
+        }
+
+        .question-group {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-group label {
+            display: block;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .enviar {
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            font-size: 18px;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .enviar:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <div class="div-logo">
+            <img src="logo.png" alt="logo da te-levo-mobile">
+            <h1> Te Levo - Cravinhos</h1>
+        </div>
+        <h4>Sua avaliação é importante para nós!</h4>
+        <form onsubmit="enviarDados(event)">
+            <div class="question-group">
+                <label>Nome completo:</label>
+                <input type="text" name="nome" placeholder="Ex: João Silva Oliveira" required>
+            </div>
+            <div class="question-group">
+                <label>Porque você utiliza a Te Levo?</label>
+                <select name="motivacao" required>
+                    <option value="">Selecione seu melhor motivo</option>
+                    <option value="Preço acessível">Preço acessível</option>
+                    <option value="Motoristas confiáveis">Motoristas confiáveis</option>
+                    <option value="Rapidez no atendimento">Rapidez no atendimento</option>
+                    <option value="Experiência melhor">Experiência melhor</option>
+                    <option value="Facilidade de uso">Facilidade de uso</option>
+                    <option value="Motoristas profissionais e educados">Motoristas profissionais e educados</option>
+                    <option value="Outra">Outra</option>
+                </select>
+            </div>
+            <div class="question-group">
+                <label>Como você avalia nosso serviço?</label>
+                <div id="star-rating">
+                    <span class="star" data-value="1">&#9733;</span>
+                    <span class="star" data-value="2">&#9733;</span>
+                    <span class="star" data-value="3">&#9733;</span>
+                    <span class="star" data-value="4">&#9733;</span>
+                    <span class="star" data-value="5">&#9733;</span>
+                </div>
+                <input type="hidden" name="avaliacao" id="avaliacao" required>
+            </div>
+            <style>
+                #star-rating {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-top: 5px;
+                    margin-bottom: 5px;
+                    min-height: 2rem;
+                    text-align: center;
+                }
+
+                #star-rating .star {
+                    font-size: 250%;
+                    width: 20%;
+                    cursor: pointer;
+                    color: #ccc;
+                    transition: color 0.4s;
+                }
+            </style>
+
+            <div class="question-group">
+                <label>Telefone:</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="Ex: (16) 98765-4321" required>
+            </div>
+            <div class="question-group">
+                <label>Feedback de melhoria:</label>
+                <textarea name="mensagem" rows="5" placeholder="Descreva mais detalhes suas recomendações"></textarea>
+            </div>
+            <p style="text-align: center;">Aqui, seu conselho é importante!</p>
+            <button class="enviar" type="submit">Enviar</button>
+        </form>
+    </div>
+    <script>
+
+    const stars = document.querySelectorAll('#star-rating .star');
+    const avaliacaoInput = document.getElementById('avaliacao');
+
+    stars.forEach(star => {
+        star.addEventListener('click', () => {
+            const rating = star.getAttribute('data-value');
+            avaliacaoInput.value = rating;
+
+            // Atualiza visual das estrelas
+            stars.forEach(s => {
+                s.style.color = s.getAttribute('data-value') <= rating ? '#FFD700' : '#ccc';
+            });
+        });
+    });
+
+    const script_do_google = 'https://script.google.com/macros/s/AKfycbxd9rtYP5VE1S_49wrU7cj5m5geIZwkUVo4FjByKqAkqRqUKFJR8PWW2Y6FeUfy-k-o/exec';
+
+    function enviarDados(event) {
+        event.preventDefault();
+
+        const form = event.target;
+
+        const dados = {
+            nome: form.nome.value,
+            motivacao: form.motivacao.value,
+            avaliacao: form.avaliacao.value,
+            telefone: form.telefone.value,
+            mensagem: form.mensagem.value
+        };
+
+        fetch(script_do_google, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(dados)
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'sucesso') {
+                    alert("Dados enviados com sucesso!");
+                    form.reset();
+                    // Resetar estrelas visualmente
+                    stars.forEach(s => s.style.color = '#ccc');
+                } else {
+                    alert('Erro: ' + data.mensagem);
+                }
+            })
+            .catch(error => {
+                console.error('Erro no envio dos dados!', error);
+                alert('Falha no envio. Tente novamente.');
+            });
+    }
+
+    document.getElementById("telefone").addEventListener("input", function (event) {
+        let telefone = event.target.value.replace(/\D/g, "");
+
+        if (telefone.length <= 10) {
+            telefone = telefone.replace(/^(\d{2})(\d{4})(\d{0,4})$/, "($1) $2-$3");
+        } else {
+            telefone = telefone.replace(/^(\d{2})(\d{5})(\d{0,4})$/, "($1) $2-$3");
+        }
+
+        event.target.value = telefone;
+    });
+    </script>
+</body>
+
+</html>
